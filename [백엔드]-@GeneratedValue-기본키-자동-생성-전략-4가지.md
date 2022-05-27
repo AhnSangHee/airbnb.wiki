@@ -43,8 +43,10 @@
 
 4. AUTO 전략  - 기본전략
   - 사용법 : @GeneratedValue(strategy = GenerationType.AUTO)  
-  - 각 DB에 따라 `org.hibernate.id.SequenceGenerator`가 자동으로 생성합니다.
+  - 각 DB에 따라 `org.hibernate.id.SequenceGenerator`가 자동으로 생성합니다. 즉, 식별자 생성시 JPA 구현체의 기본 전략을 따릅니다.
+  - MySQL은 GenerationType.TABLE 전략이 선택됩니다.
   - 장점 
     - 하이버네이트가 생성하므로 persist() 시 db insert를 하지 않아도 됩니다.
   - 단점 
     - PK라는 중요 데이터 생성 자체를 하이버네이트가 한다는 것이 DB가 애플리케이션에 종속되는 느낌입니다.
+    - TABLE 전략은 피했으면 하는 전략이었고, 사용할만한 특별한 이유가 있을 때 사용해야 한다고 생각했는데 Mysql 사용시 AUTO전략을 사용하면 TABLE 전략이 사용됨을 알았습니다.
