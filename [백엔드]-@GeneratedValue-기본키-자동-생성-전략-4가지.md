@@ -1,5 +1,5 @@
 
-@GeneratedValue 로 기본키를 자동으로 생성하는 방법 4가지
+@GeneratedValue 로 기본키 전략 4가지
 
 1. IDENTITY 전략
   - 사용법 : @GeneratedValue(strategy = GenerationType.IDENTITY)
